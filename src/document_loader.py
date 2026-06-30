@@ -1,19 +1,24 @@
-from pypdf import PdfReader
+from pathlib import Path
+from langchain_community.document_loaders import PyPDFLoader, TextLoader
 
 
-def extract_text_from_pdf(uploaded_file):
+def load_documents(folder_path: str):
     """
-    Extract text from an uploaded PDF file.
+    Load PDF and TXT documents from a folder.
     """
-    reader = PdfReader(uploaded_file)
+    documents = []
+    folder = Path(folder_path)
 
-    text = ""
+    if not folder.exists():
+        raise FileNotFoundError(f"Folder not found: {folder_path}")
 
-    for page_num, page in enumerate(reader.pages):
-        page_text = page.extract_text()
+    for file_path in folder.iterdir():
+        if file_path.suffix.lower() == ".pdf":
+            loader = PyPDFLoader(str(file_path))
+            documents.extend(loader.load())
 
-        if page_text:
-            text += f"\n\n--- Page {page_num + 1} ---\n"
-            text += page_text
+        elif file_path.suffix.lower() == ".txt":
+            loader = TextLoader(str(file_path), encoding="utf-8")
+            documents.extend(loader.load())
 
-    return text
+    return documents

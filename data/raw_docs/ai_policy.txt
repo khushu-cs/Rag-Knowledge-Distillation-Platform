@@ -1,0 +1,9 @@
+Artificial intelligence systems are increasingly used in healthcare, finance, education, and legal decision-making. These systems must be evaluated for accuracy, fairness, transparency, and reliability before deployment.
+
+Retrieval-Augmented Generation, also known as RAG, improves language model responses by retrieving relevant external knowledge before generating an answer. Instead of relying only on model memory, RAG systems use a vector database to search for relevant document chunks.
+
+Knowledge distillation is a model compression technique where a larger teacher model transfers knowledge to a smaller student model. The student model is trained on supervised examples generated or labeled by the teacher model. This can reduce inference cost and latency while retaining much of the teacher model's performance.
+
+A RAG-based knowledge distillation pipeline can retrieve relevant context from a domain corpus, ask a teacher language model to generate high-quality answers, and use those answers as supervised training data for a compact student model.
+
+Evaluation should compare the teacher and student models on held-out questions. Important metrics include answer similarity, factual grounding, retrieval relevance, latency, and inference cost.

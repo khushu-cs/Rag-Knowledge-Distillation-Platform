@@ -1,30 +1,68 @@
 import streamlit as st
-from src.document_loader import extract_text_from_pdf
+
+from src.document_loader import load_documents
+from src.chunking import split_documents
+from src.vector_store import build_faiss_index, load_faiss_index
+
+
+DATA_FOLDER = "data/raw_docs"
+INDEX_PATH = "vectorstore/faiss_index"
 
 
 st.set_page_config(
-    page_title="RAG Knowledge Distillation Platform",
+    page_title="RAG-Based Knowledge Distillation Platform",
     layout="wide"
 )
 
-st.title("RAG Knowledge Distillation Platform")
+st.title("RAG-Based Knowledge Distillation Platform")
+st.write("Phase 1: FAISS-based document indexing and semantic retrieval")
 
-st.write(
-    "Upload a PDF document. The app will extract text from it and later use it for retrieval and question answering."
-)
+if "vectorstore" not in st.session_state:
+    st.session_state.vectorstore = None
 
-uploaded_file = st.file_uploader("Upload a PDF document", type=["pdf"])
 
-if uploaded_file is not None:
-    st.success(f"Uploaded file: {uploaded_file.name}")
+st.header("1. Build FAISS Index")
 
-    with st.spinner("Extracting text from PDF..."):
-        extracted_text = extract_text_from_pdf(uploaded_file)
+if st.button("Build Index from Documents"):
+    try:
+        documents = load_documents(DATA_FOLDER)
 
-    st.subheader("Extracted Text Preview")
+        if not documents:
+            st.warning("No PDF or TXT documents found in data/raw_docs.")
+        else:
+            chunks = split_documents(documents)
+            vectorstore = build_faiss_index(chunks, INDEX_PATH)
 
-    if extracted_text.strip():
-        st.write(f"Total characters extracted: {len(extracted_text)}")
-        st.text_area("PDF Text", extracted_text[:3000], height=400)
-    else:
-        st.warning("No text could be extracted from this PDF.")
+            st.session_state.vectorstore = vectorstore
+
+            st.success(f"FAISS index built successfully.")
+            st.write(f"Documents loaded: {len(documents)}")
+            st.write(f"Chunks created: {len(chunks)}")
+
+    except Exception as e:
+        st.error(f"Error while building index: {e}")
+
+
+st.header("2. Ask a Question")
+
+question = st.text_input("Enter a question about your documents:")
+
+if question:
+    try:
+        if st.session_state.vectorstore is None:
+            st.session_state.vectorstore = load_faiss_index(INDEX_PATH)
+
+        retrieved_docs = st.session_state.vectorstore.similarity_search(
+            question,
+            k=3
+        )
+
+        st.subheader("Retrieved Context")
+
+        for i, doc in enumerate(retrieved_docs, start=1):
+            with st.expander(f"Retrieved Chunk {i}"):
+                st.write(doc.page_content)
+                st.caption(f"Source: {doc.metadata}")
+
+    except Exception as e:
+        st.error(f"Error while retrieving context: {e}")
