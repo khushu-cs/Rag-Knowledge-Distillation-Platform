@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,agreement_with_teacher,size_kb,ms_per_1000_complaints,train_seconds
+Teacher (large),0.6271,0.5784,1.0,39880.6,1350.9,416.9
+"Student, hard labels",0.6071,0.5263,0.7358,2196.8,77.8,8.2
+"Student, distilled from teacher",0.6274,0.5733,0.8313,2193.9,75.1,34.1

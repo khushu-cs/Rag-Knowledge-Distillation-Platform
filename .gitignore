@@ -1,6 +1,16 @@
+# Large data: rebuilt by run_pipeline.py from the CFPB zips
+data/raw/*
+!data/raw/README.md
+data/bronze/
+data/silver/
+data/index/dense.faiss
+models/teacher.joblib
+models/_size_check.joblib
+
 .env
 venv/
+.venv/
 __pycache__/
 *.pyc
-data/uploaded.pdf
-vectorstore/
+.pytest_cache/
+.ipynb_checkpoints/

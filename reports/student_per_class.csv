@@ -1,0 +1,20 @@
+,precision,recall,f1-score,support
+Checking or savings account: Closing an account,0.584,0.669,0.623,783.0
+Checking or savings account: Managing an account,0.726,0.659,0.691,3065.0
+Checking or savings account: Opening an account,0.626,0.657,0.641,431.0
+Checking or savings account: Problem caused by your funds being low,0.605,0.589,0.597,358.0
+Checking or savings account: Problem with a lender or other company charging your account,0.408,0.446,0.426,805.0
+"Credit card: Advertising and marketing, including promotional offers",0.607,0.527,0.564,264.0
+Credit card: Closing your account,0.627,0.542,0.581,428.0
+Credit card: Fees or interest,0.659,0.687,0.673,598.0
+Credit card: Getting a credit card,0.661,0.675,0.668,495.0
+Credit card: Incorrect information on your report,0.491,0.509,0.5,222.0
+"Credit card: Other features, terms, or problems",0.436,0.414,0.425,642.0
+Credit card: Problem when making payments,0.466,0.528,0.495,284.0
+Credit card: Problem with a company's investigation into an existing problem,0.478,0.358,0.409,123.0
+Credit card: Problem with a purchase shown on your statement,0.73,0.8,0.763,1589.0
+Credit card: Struggling to pay your bill,0.562,0.658,0.606,76.0
+Credit card: Trouble using your card,0.522,0.498,0.509,243.0
+accuracy,0.627,0.627,0.627,0.627
+macro avg,0.574,0.576,0.573,10406.0
+weighted avg,0.63,0.627,0.627,10406.0

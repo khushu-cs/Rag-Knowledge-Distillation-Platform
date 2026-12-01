@@ -1,0 +1,21 @@
+product,issue,complaints,share_of_product,monetary_relief_rate,timely_rate,median_dollars_mentioned
+Checking or savings account,Managing an account,30282,0.568,0.121,0.993,1500.0
+Checking or savings account,Closing an account,7377,0.138,0.115,0.993,2250.0
+Checking or savings account,Problem with a lender or other company charging your account,7330,0.138,0.15,0.992,770.0
+Checking or savings account,Opening an account,4876,0.091,0.081,0.994,1000.0
+Checking or savings account,Problem caused by your funds being low,3125,0.059,0.206,0.994,380.0
+Checking or savings account,Incorrect information on your report,180,0.003,0.022,0.983,900.0
+Checking or savings account,Problem with a company's investigation into an existing problem,137,0.003,0.088,1.0,865.0
+Credit card,Problem with a purchase shown on your statement,16479,0.318,0.261,0.991,880.0
+Credit card,"Other features, terms, or problems",6182,0.119,0.143,0.988,1000.0
+Credit card,Fees or interest,5667,0.109,0.307,0.995,400.0
+Credit card,Getting a credit card,5636,0.109,0.022,0.99,1350.0
+Credit card,Closing your account,4316,0.083,0.098,0.993,790.0
+Credit card,Incorrect information on your report,3222,0.062,0.021,0.993,615.0
+Credit card,Problem when making payments,2920,0.056,0.185,0.991,745.0
+Credit card,"Advertising and marketing, including promotional offers",2338,0.045,0.155,0.985,1000.0
+Credit card,Trouble using your card,2209,0.043,0.047,0.99,2500.0
+Credit card,Problem with a company's investigation into an existing problem,1508,0.029,0.042,0.996,505.0
+Credit card,Struggling to pay your bill,898,0.017,0.061,0.992,1000.0
+Credit card,Improper use of your report,393,0.008,0.008,0.997,1000.0
+Credit card,Credit monitoring or identity theft protection services,122,0.002,0.041,1.0,2500.0

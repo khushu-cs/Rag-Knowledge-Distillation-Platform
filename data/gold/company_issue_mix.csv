@@ -1,0 +1,190 @@
+company,product_issue,complaints,share
+AMERICAN EXPRESS COMPANY,Credit card: Problem with a purchase shown on your statement,1063,0.291
+AMERICAN EXPRESS COMPANY,"Credit card: Other features, terms, or problems",559,0.153
+AMERICAN EXPRESS COMPANY,Credit card: Fees or interest,319,0.087
+AMERICAN EXPRESS COMPANY,"Credit card: Advertising and marketing, including promotional offers",298,0.082
+AMERICAN EXPRESS COMPANY,Credit card: Getting a credit card,267,0.073
+AMERICAN EXPRESS COMPANY,Credit card: Closing your account,249,0.068
+AMERICAN EXPRESS COMPANY,Credit card: Trouble using your card,207,0.057
+AMERICAN EXPRESS COMPANY,Credit card: Incorrect information on your report,154,0.042
+AMERICAN EXPRESS COMPANY,Checking or savings account: Managing an account,152,0.042
+AMERICAN EXPRESS COMPANY,Credit card: Problem when making payments,100,0.027
+AMERICAN EXPRESS COMPANY,Credit card: Problem with a company's investigation into an existing problem,88,0.024
+AMERICAN EXPRESS COMPANY,Checking or savings account: Opening an account,58,0.016
+AMERICAN EXPRESS COMPANY,Checking or savings account: Closing an account,55,0.015
+AMERICAN EXPRESS COMPANY,Credit card: Struggling to pay your bill,37,0.01
+AMERICAN EXPRESS COMPANY,Checking or savings account: Problem with a lender or other company charging your account,19,0.005
+AMERICAN EXPRESS COMPANY,Credit card: Improper use of your report,13,0.004
+AMERICAN EXPRESS COMPANY,Credit card: Credit monitoring or identity theft protection services,6,0.002
+AMERICAN EXPRESS COMPANY,Checking or savings account: Problem caused by your funds being low,2,0.001
+AMERICAN EXPRESS COMPANY,Credit card: Problem with fraud alerts or security freezes,2,0.001
+AMERICAN EXPRESS COMPANY,Credit card: Unable to get your credit report or credit score,2,0.001
+AMERICAN EXPRESS COMPANY,Checking or savings account: Incorrect information on your report,1,0.0
+AMERICAN EXPRESS COMPANY,Checking or savings account: Problem with a company's investigation into an existing problem,1,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Managing an account,3042,0.36
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Problem with a purchase shown on your statement,1392,0.165
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Closing an account,708,0.084
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Problem with a lender or other company charging your account,693,0.082
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Opening an account,424,0.05
+"BANK OF AMERICA, NATIONAL ASSOCIATION","Credit card: Other features, terms, or problems",332,0.039
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Problem when making payments,283,0.033
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Problem caused by your funds being low,247,0.029
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Fees or interest,247,0.029
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Closing your account,228,0.027
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Getting a credit card,202,0.024
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Incorrect information on your report,199,0.024
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Problem with a company's investigation into an existing problem,141,0.017
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Trouble using your card,79,0.009
+"BANK OF AMERICA, NATIONAL ASSOCIATION","Credit card: Advertising and marketing, including promotional offers",78,0.009
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Struggling to pay your bill,60,0.007
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Incorrect information on your report,37,0.004
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Problem with a company's investigation into an existing problem,23,0.003
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Improper use of your report,13,0.002
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Credit monitoring or identity theft protection services,8,0.001
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Credit monitoring or identity theft protection services,4,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Problem with fraud alerts or security freezes,4,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Problem with fraud alerts or security freezes,4,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Improper use of your report,3,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Checking or savings account: Unable to get your credit report or credit score,1,0.0
+"BANK OF AMERICA, NATIONAL ASSOCIATION",Credit card: Unable to get your credit report or credit score,1,0.0
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Problem with a purchase shown on your statement,1861,0.19
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Managing an account,1593,0.163
+CAPITAL ONE FINANCIAL CORPORATION,"Credit card: Other features, terms, or problems",911,0.093
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Getting a credit card,890,0.091
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Closing your account,755,0.077
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Fees or interest,711,0.073
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Incorrect information on your report,528,0.054
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Problem when making payments,398,0.041
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Trouble using your card,389,0.04
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Closing an account,379,0.039
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Problem with a lender or other company charging your account,300,0.031
+CAPITAL ONE FINANCIAL CORPORATION,"Credit card: Advertising and marketing, including promotional offers",281,0.029
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Problem with a company's investigation into an existing problem,207,0.021
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Struggling to pay your bill,177,0.018
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Opening an account,161,0.016
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Improper use of your report,89,0.009
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Problem caused by your funds being low,87,0.009
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Credit monitoring or identity theft protection services,22,0.002
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Problem with fraud alerts or security freezes,10,0.001
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Incorrect information on your report,6,0.001
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Problem with a company's investigation into an existing problem,5,0.001
+CAPITAL ONE FINANCIAL CORPORATION,Credit card: Unable to get your credit report or credit score,5,0.001
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Improper use of your report,3,0.0
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Problem with fraud alerts or security freezes,3,0.0
+CAPITAL ONE FINANCIAL CORPORATION,Checking or savings account: Credit monitoring or identity theft protection services,1,0.0
+"CITIBANK, N.A.",Credit card: Problem with a purchase shown on your statement,2440,0.269
+"CITIBANK, N.A.",Checking or savings account: Managing an account,1315,0.145
+"CITIBANK, N.A.","Credit card: Other features, terms, or problems",793,0.087
+"CITIBANK, N.A.",Credit card: Fees or interest,693,0.076
+"CITIBANK, N.A.",Checking or savings account: Closing an account,644,0.071
+"CITIBANK, N.A.",Credit card: Closing your account,643,0.071
+"CITIBANK, N.A.",Credit card: Getting a credit card,624,0.069
+"CITIBANK, N.A.",Credit card: Problem when making payments,375,0.041
+"CITIBANK, N.A.",Credit card: Trouble using your card,349,0.038
+"CITIBANK, N.A.","Credit card: Advertising and marketing, including promotional offers",294,0.032
+"CITIBANK, N.A.",Credit card: Incorrect information on your report,249,0.027
+"CITIBANK, N.A.",Checking or savings account: Opening an account,215,0.024
+"CITIBANK, N.A.",Credit card: Problem with a company's investigation into an existing problem,136,0.015
+"CITIBANK, N.A.",Checking or savings account: Problem with a lender or other company charging your account,118,0.013
+"CITIBANK, N.A.",Credit card: Struggling to pay your bill,70,0.008
+"CITIBANK, N.A.",Checking or savings account: Problem caused by your funds being low,59,0.006
+"CITIBANK, N.A.",Credit card: Improper use of your report,31,0.003
+"CITIBANK, N.A.",Credit card: Credit monitoring or identity theft protection services,11,0.001
+"CITIBANK, N.A.",Credit card: Problem with fraud alerts or security freezes,8,0.001
+"CITIBANK, N.A.",Checking or savings account: Problem with a company's investigation into an existing problem,7,0.001
+"CITIBANK, N.A.",Credit card: Unable to get your credit report or credit score,3,0.0
+"CITIBANK, N.A.",Checking or savings account: Incorrect information on your report,2,0.0
+Chime Financial Inc,Checking or savings account: Managing an account,2451,0.474
+Chime Financial Inc,Checking or savings account: Problem with a lender or other company charging your account,1188,0.23
+Chime Financial Inc,Checking or savings account: Closing an account,532,0.103
+Chime Financial Inc,Credit card: Problem with a purchase shown on your statement,324,0.063
+Chime Financial Inc,Checking or savings account: Opening an account,229,0.044
+Chime Financial Inc,Checking or savings account: Problem caused by your funds being low,174,0.034
+Chime Financial Inc,Credit card: Getting a credit card,119,0.023
+Chime Financial Inc,"Credit card: Other features, terms, or problems",50,0.01
+Chime Financial Inc,Credit card: Closing your account,33,0.006
+Chime Financial Inc,Credit card: Incorrect information on your report,19,0.004
+Chime Financial Inc,Checking or savings account: Incorrect information on your report,13,0.003
+Chime Financial Inc,Credit card: Trouble using your card,8,0.002
+Chime Financial Inc,Credit card: Problem with a company's investigation into an existing problem,7,0.001
+Chime Financial Inc,"Credit card: Advertising and marketing, including promotional offers",5,0.001
+Chime Financial Inc,Checking or savings account: Improper use of your report,4,0.001
+Chime Financial Inc,Checking or savings account: Problem with a company's investigation into an existing problem,4,0.001
+Chime Financial Inc,Checking or savings account: Problem with fraud alerts or security freezes,3,0.001
+Chime Financial Inc,Credit card: Fees or interest,3,0.001
+Chime Financial Inc,Credit card: Improper use of your report,3,0.001
+Chime Financial Inc,Credit card: Problem when making payments,3,0.001
+Chime Financial Inc,Credit card: Struggling to pay your bill,2,0.0
+Chime Financial Inc,Credit card: Credit monitoring or identity theft protection services,1,0.0
+Chime Financial Inc,Credit card: Problem with fraud alerts or security freezes,1,0.0
+JPMORGAN CHASE & CO.,Checking or savings account: Managing an account,3489,0.326
+JPMORGAN CHASE & CO.,Credit card: Problem with a purchase shown on your statement,1390,0.13
+JPMORGAN CHASE & CO.,Checking or savings account: Closing an account,1079,0.101
+JPMORGAN CHASE & CO.,Checking or savings account: Problem with a lender or other company charging your account,887,0.083
+JPMORGAN CHASE & CO.,"Credit card: Other features, terms, or problems",839,0.078
+JPMORGAN CHASE & CO.,Checking or savings account: Opening an account,407,0.038
+JPMORGAN CHASE & CO.,Credit card: Closing your account,403,0.038
+JPMORGAN CHASE & CO.,Checking or savings account: Problem caused by your funds being low,396,0.037
+JPMORGAN CHASE & CO.,Credit card: Getting a credit card,395,0.037
+JPMORGAN CHASE & CO.,"Credit card: Advertising and marketing, including promotional offers",322,0.03
+JPMORGAN CHASE & CO.,Credit card: Fees or interest,289,0.027
+JPMORGAN CHASE & CO.,Credit card: Incorrect information on your report,221,0.021
+JPMORGAN CHASE & CO.,Credit card: Problem when making payments,164,0.015
+JPMORGAN CHASE & CO.,Credit card: Trouble using your card,158,0.015
+JPMORGAN CHASE & CO.,Credit card: Problem with a company's investigation into an existing problem,116,0.011
+JPMORGAN CHASE & CO.,Credit card: Struggling to pay your bill,63,0.006
+JPMORGAN CHASE & CO.,Credit card: Improper use of your report,30,0.003
+JPMORGAN CHASE & CO.,Checking or savings account: Incorrect information on your report,15,0.001
+JPMORGAN CHASE & CO.,Checking or savings account: Problem with a company's investigation into an existing problem,10,0.001
+JPMORGAN CHASE & CO.,Credit card: Credit monitoring or identity theft protection services,9,0.001
+JPMORGAN CHASE & CO.,Checking or savings account: Problem with fraud alerts or security freezes,5,0.0
+JPMORGAN CHASE & CO.,Checking or savings account: Improper use of your report,4,0.0
+JPMORGAN CHASE & CO.,Credit card: Problem with fraud alerts or security freezes,3,0.0
+JPMORGAN CHASE & CO.,Credit card: Unable to get your credit report or credit score,3,0.0
+SYNCHRONY FINANCIAL,Credit card: Problem with a purchase shown on your statement,1243,0.223
+SYNCHRONY FINANCIAL,Credit card: Fees or interest,1132,0.203
+SYNCHRONY FINANCIAL,Credit card: Getting a credit card,639,0.115
+SYNCHRONY FINANCIAL,Credit card: Closing your account,562,0.101
+SYNCHRONY FINANCIAL,"Credit card: Other features, terms, or problems",480,0.086
+SYNCHRONY FINANCIAL,Credit card: Problem when making payments,367,0.066
+SYNCHRONY FINANCIAL,"Credit card: Advertising and marketing, including promotional offers",352,0.063
+SYNCHRONY FINANCIAL,Credit card: Trouble using your card,229,0.041
+SYNCHRONY FINANCIAL,Credit card: Incorrect information on your report,190,0.034
+SYNCHRONY FINANCIAL,Checking or savings account: Managing an account,113,0.02
+SYNCHRONY FINANCIAL,Credit card: Problem with a company's investigation into an existing problem,103,0.018
+SYNCHRONY FINANCIAL,Credit card: Struggling to pay your bill,53,0.01
+SYNCHRONY FINANCIAL,Credit card: Improper use of your report,33,0.006
+SYNCHRONY FINANCIAL,Checking or savings account: Closing an account,25,0.004
+SYNCHRONY FINANCIAL,Checking or savings account: Problem with a lender or other company charging your account,22,0.004
+SYNCHRONY FINANCIAL,Checking or savings account: Opening an account,15,0.003
+SYNCHRONY FINANCIAL,Credit card: Credit monitoring or identity theft protection services,10,0.002
+SYNCHRONY FINANCIAL,Credit card: Problem with fraud alerts or security freezes,4,0.001
+SYNCHRONY FINANCIAL,Checking or savings account: Problem caused by your funds being low,3,0.001
+SYNCHRONY FINANCIAL,Checking or savings account: Improper use of your report,1,0.0
+SYNCHRONY FINANCIAL,Checking or savings account: Problem with a company's investigation into an existing problem,1,0.0
+SYNCHRONY FINANCIAL,Credit card: Unable to get your credit report or credit score,1,0.0
+WELLS FARGO & COMPANY,Checking or savings account: Managing an account,3454,0.418
+WELLS FARGO & COMPANY,Checking or savings account: Problem with a lender or other company charging your account,949,0.115
+WELLS FARGO & COMPANY,Credit card: Problem with a purchase shown on your statement,782,0.095
+WELLS FARGO & COMPANY,Checking or savings account: Problem caused by your funds being low,642,0.078
+WELLS FARGO & COMPANY,Checking or savings account: Opening an account,538,0.065
+WELLS FARGO & COMPANY,Checking or savings account: Closing an account,482,0.058
+WELLS FARGO & COMPANY,Credit card: Getting a credit card,294,0.036
+WELLS FARGO & COMPANY,"Credit card: Other features, terms, or problems",258,0.031
+WELLS FARGO & COMPANY,Credit card: Fees or interest,184,0.022
+WELLS FARGO & COMPANY,Credit card: Closing your account,145,0.018
+WELLS FARGO & COMPANY,Credit card: Incorrect information on your report,141,0.017
+WELLS FARGO & COMPANY,Credit card: Problem when making payments,131,0.016
+WELLS FARGO & COMPANY,Credit card: Trouble using your card,71,0.009
+WELLS FARGO & COMPANY,"Credit card: Advertising and marketing, including promotional offers",66,0.008
+WELLS FARGO & COMPANY,Credit card: Problem with a company's investigation into an existing problem,47,0.006
+WELLS FARGO & COMPANY,Credit card: Struggling to pay your bill,22,0.003
+WELLS FARGO & COMPANY,Checking or savings account: Problem with a company's investigation into an existing problem,13,0.002
+WELLS FARGO & COMPANY,Credit card: Credit monitoring or identity theft protection services,9,0.001
+WELLS FARGO & COMPANY,Credit card: Improper use of your report,8,0.001
+WELLS FARGO & COMPANY,Checking or savings account: Incorrect information on your report,6,0.001
+WELLS FARGO & COMPANY,Checking or savings account: Improper use of your report,5,0.001
+WELLS FARGO & COMPANY,Checking or savings account: Problem with fraud alerts or security freezes,5,0.001
+WELLS FARGO & COMPANY,Credit card: Unable to get your credit report or credit score,3,0.0
+WELLS FARGO & COMPANY,Checking or savings account: Credit monitoring or identity theft protection services,2,0.0
+WELLS FARGO & COMPANY,Credit card: Problem with fraud alerts or security freezes,2,0.0

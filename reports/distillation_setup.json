@@ -1,0 +1,12 @@
+{
+  "complaints": 52028,
+  "classes": 16,
+  "train": 41622,
+  "test": 10406,
+  "min_class_size": 300,
+  "temperature": 2.0,
+  "top_k_soft_labels": 3,
+  "student_hash_features": 32768,
+  "teacher_features": 311314,
+  "seed": 42
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "zip": "CCDB_Export_12_July_2025_through_August_2025.zip",
+    "zip_md5": "fe03b3b2d2cb49ea52073b60570b5c86",
+    "zip_mb": 84.2,
+    "csv_mb": 548.9,
+    "parquet_mb": 68.5,
+    "rows": 968761,
+    "loaded_at_utc": "2026-11-20T20:30:57+00:00",
+    "seconds": 7.2
+  },
+  {
+    "zip": "CCDB_Export_13_September_2025_through_October_2025.zip",
+    "zip_md5": "bbc2e9b278b52c57a7da0ff276ea928d",
+    "zip_mb": 67.3,
+    "csv_mb": 488.1,
+    "parquet_mb": 61.7,
+    "rows": 1023636,
+    "loaded_at_utc": "2026-11-20T20:31:04+00:00",
+    "seconds": 6.6
+  },
+  {
+    "zip": "CCDB_Export_14_November_2025_through_December_2025.zip",
+    "zip_md5": "b9b315249022fa6f919694b972399932",
+    "zip_mb": 63.9,
+    "csv_mb": 462.6,
+    "parquet_mb": 61.2,
+    "rows": 1009132,
+    "loaded_at_utc": "2026-11-20T20:31:10+00:00",
+    "seconds": 6.3
+  },
+  {
+    "zip": "CCDB_Export_15_January_2026_through_February_2026.zip",
+    "zip_md5": "f93b61656e0cbb5adc393b7ed7196e22",
+    "zip_mb": 36.8,
+    "csv_mb": 366.5,
+    "parquet_mb": 47.8,
+    "rows": 1038383,
+    "loaded_at_utc": "2026-11-20T20:31:16+00:00",
+    "seconds": 5.5
+  }
+]

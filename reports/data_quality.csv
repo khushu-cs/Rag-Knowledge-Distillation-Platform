@@ -1,0 +1,16 @@
+check,layer,rule,rows_affected,action,share_of_silver,status
+Every bank row reached silver,silver,"silver rows = bank rows in bronze (117,179)",0,stop the pipeline,0.0,pass
+Complaint ID is unique,bronze,no ID appears twice across the 4 files,0,stop the pipeline,0.0,pass
+Complaint ID is a whole number,silver,ID casts to an integer,0,stop the pipeline,0.0,pass
+Date received is a valid date,silver,date parses,0,stop the pipeline,0.0,pass
+Dates fall inside the files' window,silver,1 Jul 2025 to 28 Feb 2026,0,stop the pipeline,0.0,pass
+Sent to company on or after received,silver,days_to_company >= 0,0,flag,0.0,pass
+Issue is filled in,silver,issue is not empty,0,flag,0.0,pass
+Company is filled in,silver,company is not empty,0,flag,0.0,pass
+State is a US state or territory,silver,two-letter postal code,4,"keep, shown as Unknown",0.0,warn
+State is missing,silver,state is empty,824,"keep, shown as Unknown",0.007,warn
+Timely response is Yes or No,bronze,only two allowed values,0,flag,0.0,pass
+Narrative is very short,silver,under 50 characters,3,"kept, left out of the search index",0.0,warn
+Same narrative filed more than once,silver,identical text on different IDs,2060,"kept for counts, indexed once",0.0176,warn
+Credit bureau filed under Credit card,silver,"Equifax, Experian, TransUnion",11782,tagged; left out of bank scorecards,0.1005,warn
+Narrative missing,silver,consumer did not share a story,62084,kept for counts; not searchable,0.5298,warn

@@ -1,0 +1,8 @@
+{
+  "narratives_indexed": 53557,
+  "chunks": 94956,
+  "vocabulary": 13753,
+  "dense": false,
+  "seconds_bm25": 9.3,
+  "eval_questions": 48
+}
