@@ -1,5 +1,7 @@
 # RAG Knowledge Distillation Platform: Bank Complaint Intelligence
 
+**[Live demo: bank-complaint-intelligence.streamlit.app](https://bank-complaint-intelligence.streamlit.app)** (if it's asleep, click "Yes, get this app back up" and wait about 30 seconds)
+
 An end-to-end data project on **4 million real consumer complaints** published by the US Consumer Financial Protection Bureau (CFPB). It covers three jobs a bank's data team does:
 
 1. **Data engineering:** a bronze, silver and gold pipeline that turns 1.9 GB of raw CSV into clean, tested tables with DuckDB and Parquet.
@@ -11,6 +13,12 @@ An end-to-end data project on **4 million real consumer complaints** published b
 Every number below comes from the code in this repo and can be rebuilt with one command.
 
 ![The app: ask a question, get an answer quoted from real complaints with their IDs](images/app_ask.png)
+
+**In the live app you can:**
+- **Ask the complaints:** type a question and get an answer quoted from real customers. Matching words are highlighted, and each quote links to the complaint on the CFPB site. One click narrows the search to a single bank or to cases where money was paid back.
+- **Read a bank's report card:** pick any of 29 large banks to see its money-back rate and rank, its monthly trend, how its issue mix compares with other banks, and quotes from its customers.
+- **Beat the AI:** read a real complaint the models never saw, pick the team that should handle it, and see whether you beat the small student model and the big teacher model. You can also paste your own complaint and watch the model colour the words that drove its decision.
+- **Explore the map:** see complaints and money-back rates by state, plus a clickable treemap of every issue.
 
 ---
 
@@ -38,7 +46,7 @@ Every number below comes from the code in this repo and can be rebuilt with one 
 flowchart LR
     A[4 CFPB zip files<br/>1.9 GB CSV, 4.0M rows] --> B[Bronze<br/>Parquet, untouched<br/>+ lineage columns]
     B --> C[Silver<br/>117,179 bank complaints<br/>typed, cleaned, 15 checks]
-    C --> D[Gold<br/>8 SQL tables]
+    C --> D[Gold<br/>11 SQL tables]
     C --> E[Search index<br/>53,557 narratives<br/>94,956 chunks]
     C --> F[Teacher model<br/>311k features]
     F -->|soft labels| G[Student model<br/>2 MB]
@@ -51,11 +59,11 @@ flowchart LR
 |---|---|---|
 | Bronze | Loads every row of every zip into Parquet, all as text, plus the source file, load time and a row hash. 1.9 GB of CSV becomes 239 MB. | `src/ingest_bronze.py` |
 | Silver | Keeps credit cards plus checking and savings accounts, types dates and IDs, and makes the CFPB's privacy masks readable (`XX/XX/XXXX` becomes `[date]`). Pulls out dollar amounts and tags credit bureaus. **15 data quality checks**; the pipeline stops if a critical one fails. | `src/transform_silver.py` |
-| Gold | 8 SQL queries in DuckDB: monthly volume, issue summary, bank scorecard, issue mix, trend, vulnerable customers, dollar amounts, and channel and speed. | `sql/*.sql`, `src/build_gold.py` |
+| Gold | 11 SQL queries in DuckDB: monthly volume, issue summary, bank scorecard, issue mix, trend, vulnerable customers, dollar amounts, channel and speed, states, and per-bank monthly and issue tables for the report cards. | `sql/*.sql`, `src/build_gold.py` |
 | Search | Splits narratives into chunks and indexes them with **BM25**, the scoring behind most search engines, with word stemming. Filters by product, bank and date. Optional meaning search with sentence-transformer embeddings and FAISS. | `src/rag/` |
 | Answers | Writes an answer from the retrieved complaints and cites the complaint IDs. Three writers: **quotes only** (free, offline, never invents text), a **local model through Ollama**, or **AWS Bedrock**. | `src/rag/answer.py` |
 | Distillation | A large teacher classifier teaches a small student to route complaints to one of 16 product and issue teams. | `src/distill.py` |
-| App | Ask questions, see the bank scorecard, and route a pasted complaint. | `app.py` |
+| App | Ask questions, read bank report cards, play "beat the AI", explore the map. The model's word-by-word explanation is exact, because the student is a linear model. | `app.py`, `src/explain.py` |
 
 ### Data quality: what the checks found
 
@@ -149,6 +157,9 @@ src/
   build_gold.py         runs sql/ -> data/gold/*.csv
   rag/                  chunking, BM25 index, retriever, answer writers, evaluation
   distill.py            teacher vs student
+  make_game_set.py      held-out complaints for the "Beat the AI" game
+  explain.py            word-by-word explanation of the student's choice
+  names.py              readable bank and issue names
   make_charts.py        README charts
 data/gold/              analysis tables (committed, small)
 data/index/             search index over all 53,557 narratives (committed, 36 MB)

@@ -6,7 +6,8 @@
   4. index    search index over the narratives  (add --dense for embeddings)
   5. eval     search quality report
   6. distill  teacher vs student classifier (about 10 minutes)
-  7. charts   README images
+  7. game     held-out complaints for the app's triage game
+  8. charts   README images
 
 Skip the slow distillation step with --skip-distill.
 """
@@ -26,6 +27,7 @@ STEPS = [
     ("index", ["-m", "rag.index"]),
     ("eval", ["-m", "rag.evaluate"]),
     ("distill", ["distill.py"]),
+    ("game", ["make_game_set.py"]),
     ("charts", ["make_charts.py"]),
 ]
 
@@ -38,7 +40,7 @@ def main():
 
     start = time.time()
     for name, cmd in STEPS:
-        if name == "distill" and args.skip_distill:
+        if name in ("distill", "game") and args.skip_distill:
             continue
         if name == "index" and args.dense:
             cmd = cmd + ["--dense"]
