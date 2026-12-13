@@ -423,11 +423,11 @@ with tab_game:
             st.markdown(f'<div class="verdict">{"Correct." if right else "Not quite."} '
                         f'It went to <b>{html.escape(team(item.label))}</b>.</div>', unsafe_allow_html=True)
             r1, r2, r3 = st.columns(3)
-            r1.markdown(f"**You:** {team(s.g_answered)} {'✅' if right else '❌'}")
+            r1.markdown(f"**You:** {team(s.g_answered)} {'(right)' if right else '(wrong)'}")
             r2.markdown(f"**Student:** {team(preds[0][0])} ({preds[0][1]:.0%}) "
-                        f"{'✅' if preds[0][0] == item.label else '❌'}")
+                        f"{'(right)' if preds[0][0] == item.label else '(wrong)'}")
             r3.markdown(f"**Teacher:** {team(item.teacher_prediction)} "
-                        f"{'✅' if item.teacher_prediction == item.label else '❌'}")
+                        f"{'(right)' if item.teacher_prediction == item.label else '(wrong)'}")
             drivers = top_drivers(word_contributions(student, item.narrative, preds[0][0]))
             if drivers:
                 st.caption("Words that drove the student's choice: " + ", ".join(w for w, _ in drivers))

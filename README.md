@@ -1,177 +1,125 @@
 # RAG Knowledge Distillation Platform: Bank Complaint Intelligence
 
-**[Live demo: bank-complaint-intelligence.streamlit.app](https://bank-complaint-intelligence.streamlit.app)** (if it's asleep, click "Yes, get this app back up" and wait about 30 seconds)
+Live app: https://bank-complaint-intelligence.streamlit.app
+(It's on free hosting, so it sleeps after a few quiet days. If you see a wake-up button, click it and give it about 30 seconds.)
 
-An end-to-end data project on **4 million real consumer complaints** published by the US Consumer Financial Protection Bureau (CFPB). It covers three jobs a bank's data team does:
+The CFPB publishes the complaints consumers send in about banks, card issuers and other lenders, often with the customer's own written account. I took eight months of them, about 4 million rows, and built three things on top:
 
-1. **Data engineering:** a bronze, silver and gold pipeline that turns 1.9 GB of raw CSV into clean, tested tables with DuckDB and Parquet.
-2. **Analytics:** SQL that answers business questions. Which banks pay customers back most often? Which complaint types are growing? Do older customers get the same outcomes as everyone else?
-3. **AI on top of the data:**
-   - **RAG (retrieval-augmented generation):** ask a question in plain English and get an answer quoted from real complaints, each tagged with its complaint ID.
-   - **Knowledge distillation:** a large "teacher" model trains a small "student" model to route complaints. The student keeps the teacher's accuracy while being 18x smaller and about 18x faster.
+- a data pipeline that cleans and checks the raw files and turns them into analysis tables
+- SQL analysis of the 117,179 complaints about credit cards and bank accounts
+- an AI layer you can question in plain English. Answers quote real complaints and cite their IDs, and a small model routes new complaints to the right team.
 
-Every number below comes from the code in this repo and can be rebuilt with one command.
+Every number in this README comes from the code in this repo and can be rebuilt with one command.
 
-![The app: ask a question, get an answer quoted from real complaints with their IDs](images/app_ask.png)
+![Asking the app a question](images/app_ask.png)
 
-**In the live app you can:**
-- **Ask the complaints:** type a question and get an answer quoted from real customers. Matching words are highlighted, and each quote links to the complaint on the CFPB site. One click narrows the search to a single bank or to cases where money was paid back.
-- **Read a bank's report card:** pick any of 29 large banks to see its money-back rate and rank, its monthly trend, how its issue mix compares with other banks, and quotes from its customers.
-- **Beat the AI:** read a real complaint the models never saw, pick the team that should handle it, and see whether you beat the small student model and the big teacher model. You can also paste your own complaint and watch the model colour the words that drove its decision.
-- **Explore the map:** see complaints and money-back rates by state, plus a clickable treemap of every issue.
+## Things you can try in the app
 
----
+- **Ask the complaints.** Type a question and get an answer built from quotes of real customers. Each quote links to the original complaint on the CFPB site, and you can narrow the search to one bank, or to cases where money was paid back.
+- **Bank report card.** Pick one of 29 large banks to see how often it pays customers back, how that ranks, what its customers complain about compared with other banks, and a few complaints in customers' own words.
+- **Beat the AI.** Read a real complaint that neither model saw in training, pick the team that should handle it, and keep score against the two models. You can also paste in your own complaint and see which words pushed the model's decision.
+- **Explore the map.** See complaints and money-back rates by state, plus a breakdown of every issue.
 
 ## What I found
 
-**Complaints peaked in December and January.** Credit card complaints rose from about 5,850 a month (July to November 2025) to 8,467 in January 2026.
+**Complaints peaked over the holidays.** Credit card complaints ran at about 5,850 a month from July to November 2025, then jumped to 8,467 in January 2026.
+
+**Disputed card purchases grew fastest.** They rose 56%, from 3,437 in July and August to 5,356 in January and February. Complaints about how a company investigated a problem also grew 56%, and fee and interest complaints grew 37%. Opening a bank account was the only issue that went down (by 9%).
 
 ![Change in complaints by issue](images/03_issue_trend.png)
 
-**Card purchase disputes grew fastest: +56%.** They went from 3,437 in July and August to 5,356 in January and February. Complaints about how a company investigated a problem also grew 56%, and fees and interest grew 37%. Opening a bank account was the only issue that fell (−9%).
-
-**How often a bank pays money back varies four-fold between banks.** Of all bank and card-issuer complaints, 14.6% ended with the company paying money back. Among the 12 largest banks, the rate runs from 36% at Bank of America and 28% at Citibank to 10% at JPMorgan Chase and Capital One and 8% at U.S. Bank. A higher rate can mean a bank fixes problems more often, not that it has more of them. Complaint counts are also not adjusted for bank size.
+**Banks differ a lot in how often they pay customers back.** Across all bank and card-issuer complaints, 14.6% ended with the customer getting money back. Among the 12 largest banks, the rate runs from 36% at Bank of America and 28% at Citibank, down to 10% at JPMorgan Chase and Capital One and 8% at U.S. Bank. A higher rate doesn't mean a bank has more problems; it may simply fix more of them. These counts also aren't adjusted for bank size. My [US banking platform](https://github.com/khushu-cs/enterprise-data-analytics-platform) does that part.
 
 ![Money-back rate by bank](images/02_relief_by_bank.png)
 
-**Fee and interest complaints are the most likely to be refunded.** On credit cards, 30.7% of fee and interest complaints and 26.1% of purchase disputes end with money back, compared with 2.2% of complaints about getting a card. Small amounts are refunded more often: 33% of card complaints under $100, against 14% of those over $10,000.
+**Fee and interest complaints are the likeliest to get a refund.** On credit cards, 30.7% of fee and interest complaints and 26.1% of disputed purchases ended with money back, compared with 2.2% of complaints about getting a card in the first place. Small amounts also get refunded more often: 33% of card complaints under $100, against 14% of those over $10,000.
 
-**Older Americans get money back more often on credit cards:** 21.3% of the time, against 16.2% for other customers. This uses the CFPB's own tags on each complaint.
-
----
+**Older customers get money back more often on credit cards.** The rate is 21.3% for older Americans, against 16.2% for everyone else, using the CFPB's own tags.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[4 CFPB zip files<br/>1.9 GB CSV, 4.0M rows] --> B[Bronze<br/>Parquet, untouched<br/>+ lineage columns]
-    B --> C[Silver<br/>117,179 bank complaints<br/>typed, cleaned, 15 checks]
+    A[4 CFPB zip files<br/>1.9 GB, 4.0M rows] --> B[Bronze<br/>raw Parquet]
+    B --> C[Silver<br/>117,179 bank complaints]
     C --> D[Gold<br/>11 SQL tables]
-    C --> E[Search index<br/>53,557 narratives<br/>94,956 chunks]
-    C --> F[Teacher model<br/>311k features]
-    F -->|soft labels| G[Student model<br/>2 MB]
+    C --> E[Search index<br/>53,557 narratives]
+    C --> F[Teacher model]
+    F -->|soft labels| G[Student model, 2 MB]
     D --> H[Streamlit app]
     E --> H
     G --> H
 ```
 
-| Step | What it does | Code |
-|---|---|---|
-| Bronze | Loads every row of every zip into Parquet, all as text, plus the source file, load time and a row hash. 1.9 GB of CSV becomes 239 MB. | `src/ingest_bronze.py` |
-| Silver | Keeps credit cards plus checking and savings accounts, types dates and IDs, and makes the CFPB's privacy masks readable (`XX/XX/XXXX` becomes `[date]`). Pulls out dollar amounts and tags credit bureaus. **15 data quality checks**; the pipeline stops if a critical one fails. | `src/transform_silver.py` |
-| Gold | 11 SQL queries in DuckDB: monthly volume, issue summary, bank scorecard, issue mix, trend, vulnerable customers, dollar amounts, channel and speed, states, and per-bank monthly and issue tables for the report cards. | `sql/*.sql`, `src/build_gold.py` |
-| Search | Splits narratives into chunks and indexes them with **BM25**, the scoring behind most search engines, with word stemming. Filters by product, bank and date. Optional meaning search with sentence-transformer embeddings and FAISS. | `src/rag/` |
-| Answers | Writes an answer from the retrieved complaints and cites the complaint IDs. Three writers: **quotes only** (free, offline, never invents text), a **local model through Ollama**, or **AWS Bedrock**. | `src/rag/answer.py` |
-| Distillation | A large teacher classifier teaches a small student to route complaints to one of 16 product and issue teams. | `src/distill.py` |
-| App | Ask questions, read bank report cards, play "beat the AI", explore the map. The model's word-by-word explanation is exact, because the student is a linear model. | `app.py`, `src/explain.py` |
+**Pipeline.** The raw CSVs are loaded into Parquet untouched, then filtered to credit cards and bank accounts and cleaned. The CFPB masks private details with strings like `XX/XX/XXXX`, and the pipeline turns those into readable tags. Fifteen data quality checks run along the way. Two things they caught:
 
-### Data quality: what the checks found
+- 11,782 complaints filed under "Credit card" were actually about Equifax, Experian or TransUnion.
+- 2,060 complaints repeated another one's text word for word.
 
-All 4,039,912 rows loaded, and every Complaint ID is unique. The checks flagged:
+Both groups are tagged rather than deleted. The analysis itself is plain SQL in DuckDB, in `sql/`.
 
-- **11,782 complaints** filed under "Credit card" are about credit bureaus (Equifax, Experian, TransUnion), not card issuers. They are tagged and left out of bank scorecards.
-- **2,060 complaints** repeat a story word for word under a different ID. They are kept for counts but indexed once.
-- **824 complaints** have no state.
-- **62,084 complaints** have no written story. They count toward the totals but can't be searched.
-- The share of complaints with a story drops from 61% in July 2025 to 29% in February 2026. This is likely because the CFPB had not yet published every story for recent months.
+**Search.** Each customer's story is split into passages and indexed with BM25, the same scoring idea most search engines use, with word stemming so "charged" also matches "charges". There's no answer key for "which complaints answer this question", so I used one the CFPB already provides. Every complaint has a sub-issue chosen by the customer, so I turned 48 sub-issues into questions and counted how often the top 10 results matched them:
 
-Full results: [`reports/data_quality.csv`](reports/data_quality.csv)
-
-### Search quality, measured
-
-There's no answer key for "which complaints answer this question", so I used one the CFPB already provides: each complaint has a sub-issue the customer picked (e.g. "Charged too much interest"). For 48 sub-issues, the sub-issue becomes the question. A result counts as correct if its complaint has that sub-issue.
-
-![Search quality](images/04_retrieval_eval.png)
-
-| Method | Top-10 precision | Right answer in top 3 | Speed |
+| Method | Top-10 match rate | Right one in top 3 | Speed |
 |---|---|---|---|
-| Random pick | 3.9% | n/a | n/a |
+| Picking at random | 3.9% | | |
 | TF-IDF | 36.5% | 75.0% | 22 ms |
 | BM25 | 41.7% | 81.2% | 3 ms |
-| **BM25 + stemming (used in the app)** | **44.6%** | 79.2% | 4 ms |
+| BM25 with stemming (used in the app) | 44.6% | 79.2% | 4 ms |
 
-Stemming reduces words to their root, so "charged" and "charges" match. It raises top-10 precision but slightly lowers top-3, so I report both rather than only the better one.
+Stemming improved the top 10 but slightly hurt the top 3, so I've reported both.
 
-### Knowledge distillation, measured
+**Answers.** By default, the app builds its answer only from quoted sentences, so it can't make anything up. If you run it on your own machine, you can switch to a local model through Ollama, or to AWS Bedrock. Both get the same instructions: answer only from the retrieved complaints and cite them. Any citation that doesn't match a retrieved complaint is removed.
 
-**The task:** read a complaint and send it to the right team (product + issue), on 52,028 complaints with an 80/20 train and test split.
+**Distillation.** The job here is routing: read a complaint and send it to one of 16 teams (product plus issue). I trained two models:
 
-- **Teacher:** 311,314 word and character features with logistic regression. Accurate, but 39 MB and slow.
-- **Student:** 32,768 hashed word stems with a linear model. Trained two ways, to measure what distillation adds:
-  - **Hard labels:** learns only from the CFPB's single label for each complaint.
-  - **Distilled:** learns from the teacher's probabilities, e.g. "70% fees, 25% payments". These carry more information than one right answer.
+- **The teacher:** a large classifier with 311,314 features. It's accurate but 39 MB.
+- **The student:** a small classifier, trained two ways. One version learned only from the CFPB labels. The other learned from the teacher's probabilities (something like "70% fees, 25% payments"), which carry more information than a single label.
 
 ![Teacher vs student](images/05_distillation.png)
 
 | Model | Accuracy | Macro F1 | Size | Time per 1,000 complaints |
 |---|---|---|---|---|
 | Teacher | 62.7% | 0.578 | 38.9 MB | 1.35 s |
-| Student, hard labels | 60.7% | 0.526 | 2.1 MB | 0.08 s |
-| **Student, distilled** | **62.7%** | **0.573** | **2.1 MB** | **0.08 s** |
+| Student, trained on labels only | 60.7% | 0.526 | 2.1 MB | 0.08 s |
+| Student, trained on the teacher | 62.7% | 0.573 | 2.1 MB | 0.08 s |
 
-Distillation recovered the teacher's accuracy, and it raised macro F1 by 4.7 points over the hard-label student. Macro F1 gives every team equal weight, so the gain is on the smaller teams. 63% accuracy across 16 teams is lower than it sounds because customers pick their own issue and often pick a close neighbour. Per-team results: [`reports/student_per_class.csv`](reports/student_per_class.csv)
+The student that learned from the teacher matched the teacher's accuracy at an eighteenth of its size, and its macro F1 was 4.7 points higher than the labels-only student. Macro F1 gives every team equal weight, so that gain is on the smaller teams. 63% across 16 teams sounds low, but customers choose their own category and often pick a close neighbour, so the labels themselves are noisy.
 
----
+## Running it
 
-## Run it yourself
-
-The repo includes the full search index (all 53,557 narratives) and the trained student model, so the app runs right after cloning:
+The repo already includes the search index and the trained student model, so the app runs right after cloning:
 
 ```bash
 git clone https://github.com/khushu-cs/Rag-Knowledge-Distillation-Platform.git
 cd Rag-Knowledge-Distillation-Platform
-python -m venv .venv
-.venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Rebuild everything from the raw data
+To rebuild everything from the raw data:
 
-1. **Get the data.** Download these four public files from the [CFPB narratives archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/) into `data/raw/`. Don't unzip them.
+1. Download these four files from the [CFPB narratives archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/) into `data/raw/`, without unzipping them:
    - `CCDB_Export_12_July_2025_through_August_2025.zip`
    - `CCDB_Export_13_September_2025_through_October_2025.zip`
    - `CCDB_Export_14_November_2025_through_December_2025.zip`
    - `CCDB_Export_15_January_2026_through_February_2026.zip`
-2. **Run the pipeline.** Run `python run_pipeline.py`. It takes about 10 minutes, most of it training the teacher. Add `--skip-distill` to skip that step, or `--dense` to also build embeddings.
-3. **Run the tests.** Run `pytest`. There are 18 tests covering chunking, search, filters, citations, the LLM calls (mocked), distillation and the cleaning rules.
+2. Run `python run_pipeline.py`. It takes about 10 minutes, mostly training the teacher.
+   - Add `--skip-distill` to leave training out.
+   - Add `--dense` to also build sentence embeddings.
+3. Run `pytest` to run the 18 tests.
 
-### Use a real LLM for answers (optional)
+To use a real language model for answers:
 
-- **Ollama (free, local):** install [Ollama](https://ollama.com), run `ollama pull llama3.2`, then choose "Local model via Ollama" in the app.
-- **AWS Bedrock:** run `pip install boto3` and set your AWS credentials the usual way. Optionally set `BEDROCK_MODEL_ID` and `AWS_REGION`, then choose "AWS Bedrock" in the app.
+- **Ollama:** install [Ollama](https://ollama.com) and run `ollama pull llama3.2`.
+- **AWS Bedrock:** run `pip install boto3` and set your usual AWS credentials.
 
-Both get the same instructions: answer only from the retrieved complaints and cite their IDs. Any citation that doesn't match a retrieved complaint is removed.
+Then choose the model in the app's sidebar.
 
----
+## Notes on the data
 
-## Project layout
+- **Source:** the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) narratives archive, July 2025 to February 2026. It's public US government data.
+- **Narratives:** these are customers' own accounts. They're published with consent and with personal details removed, but they aren't verified.
+- **Coverage:** complaints aren't a random sample of customers.
 
-```
-app.py                  Streamlit app
-run_pipeline.py         runs every step in order
-sql/                    the gold-layer SQL (DuckDB)
-src/
-  ingest_bronze.py      zips -> Parquet
-  transform_silver.py   cleaning + data quality checks
-  build_gold.py         runs sql/ -> data/gold/*.csv
-  rag/                  chunking, BM25 index, retriever, answer writers, evaluation
-  distill.py            teacher vs student
-  make_game_set.py      held-out complaints for the "Beat the AI" game
-  explain.py            word-by-word explanation of the student's choice
-  names.py              readable bank and issue names
-  make_charts.py        README charts
-data/gold/              analysis tables (committed, small)
-data/index/             search index over all 53,557 narratives (committed, 36 MB)
-models/student.joblib   the distilled student (committed, 2 MB)
-reports/                data quality, search and distillation results
-tests/                  pytest suite
-```
-
-## Data source and limits
-
-- **Source:** the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/), narratives archive, July 2025 to February 2026. It is US government data in the public domain.
-- **Narratives are not verified.** They are customers' own accounts, published with consent and with personal details removed by the CFPB.
-- **Complaints are not a random sample of customers,** and counts are not adjusted for bank size.
-
-**Built with:** Python, DuckDB, SQL, Parquet, pandas, scikit-learn, NLTK, Streamlit, Plotly, and optionally FAISS, sentence-transformers, Ollama and AWS Bedrock.
+Tools: Python, DuckDB, SQL, Parquet, pandas, scikit-learn, NLTK, Streamlit and Plotly. Optional: FAISS, sentence-transformers, Ollama and AWS Bedrock.
